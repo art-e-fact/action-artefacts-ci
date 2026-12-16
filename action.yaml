@@ -32,7 +32,7 @@ runs:
   using: "composite"
   steps:
     - name: Install artefacts client
-      run: pip install artefacts-cli
+      run: curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/art-e-fact/artefacts-bins/refs/heads/main/scripts/install.sh | bash
       shell: bash
 
     - name: Set commit description
@@ -51,7 +51,7 @@ runs:
     - name: Run remote job
       id: run-job
       run: |
-        cd ${{ inputs.working-dir }} && ARTEFACTS_KEY=${{ inputs.artefacts-api-key }} ARTEFACTS_API_URL=${{ inputs.artefacts-api-url }} artefacts run-remote ${{ inputs.job-name }} --config ${{ inputs.config-file }} --description "$DESCRIPTION"
+        cd ${{ inputs.working-dir }} && ARTEFACTS_KEY=${{ inputs.artefacts-api-key }} ARTEFACTS_API_URL=${{ inputs.artefacts-api-url }} artefacts run-remote ${{ inputs.job-name }} --manifest ${{ inputs.config-file }} --description "$DESCRIPTION"
       shell: bash
 
     - name: Wait for platform to register the job
